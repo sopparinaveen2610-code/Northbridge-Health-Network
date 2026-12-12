@@ -1,0 +1,5 @@
+public without sharing class NBExpiredSlotBatch implements Database.Batchable<SObject> {
+ public Database.QueryLocator start(Database.BatchableContext bc){ Datetime cutoff=System.now(); return Database.getQueryLocator([SELECT Id FROM Availability_Slots__c WHERE Slot__c='Available' AND End_Time__c < :cutoff WITH SYSTEM_MODE]); }
+ public void execute(Database.BatchableContext bc,List<SObject> scope){ Set<Id> ids=new Set<Id>(); for(SObject row:scope) ids.add(row.Id); Datetime cutoff=System.now(); List<Availability_Slots__c> changes=[SELECT Id,Slot__c FROM Availability_Slots__c WHERE Id IN :ids AND Slot__c='Available' AND End_Time__c < :cutoff WITH SYSTEM_MODE FOR UPDATE]; for(Availability_Slots__c s:changes) s.Slot__c='Unavailable'; if(!changes.isEmpty()) update as system changes; }
+ public void finish(Database.BatchableContext bc){}
+}

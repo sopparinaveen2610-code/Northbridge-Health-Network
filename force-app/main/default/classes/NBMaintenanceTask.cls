@@ -1,0 +1,1 @@
+public interface NBMaintenanceTask { void executeTask(); }

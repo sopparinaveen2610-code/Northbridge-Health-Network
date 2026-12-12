@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+ <apiVersion>68.0</apiVersion>
+ <interviewLabel>Northbridge Booking {!$Flow.CurrentDateTime}</interviewLabel>
+ <label>Northbridge Appointment Booking</label>
+ <processType>Flow</processType>
+ <recordCreates>
+  <name>Create_Appointment</name><label>Create Appointment</label><locationX>0</locationX><locationY>200</locationY>
+  <connector><targetReference>Success</targetReference></connector>
+  <faultConnector><targetReference>Failure</targetReference></faultConnector>
+  <inputAssignments><field>Patient__c</field><value><elementReference>PatientId</elementReference></value></inputAssignments>
+  <inputAssignments><field>Doctor__c</field><value><elementReference>DoctorId</elementReference></value></inputAssignments>
+  <inputAssignments><field>Department__c</field><value><elementReference>DepartmentId</elementReference></value></inputAssignments>
+  <inputAssignments><field>Booking_Slot__c</field><value><elementReference>SlotId</elementReference></value></inputAssignments>
+  <inputAssignments><field>Reason_for_Visit__c</field><value><elementReference>Reason</elementReference></value></inputAssignments>
+  <object>Appointment__c</object><storeOutputAutomatically>true</storeOutputAutomatically>
+ </recordCreates>
+ <screens><name>Booking</name><label>Booking Details</label><locationX>0</locationX><locationY>100</locationY><allowBack>false</allowBack><allowFinish>true</allowFinish><allowPause>false</allowPause><connector><targetReference>Create_Appointment</targetReference></connector>
+  <fields><name>PatientId</name><dataType>String</dataType><fieldText>Patient record ID</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired></fields>
+  <fields><name>DoctorId</name><dataType>String</dataType><fieldText>Doctor record ID</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired></fields>
+  <fields><name>DepartmentId</name><dataType>String</dataType><fieldText>Department record ID</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired></fields>
+  <fields><name>SlotId</name><dataType>String</dataType><fieldText>Availability slot record ID</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired></fields>
+  <fields><name>Reason</name><dataType>String</dataType><fieldText>Reason for visit</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired></fields>
+  <showFooter>true</showFooter><showHeader>true</showHeader></screens>
+ <screens><name>Success</name><label>Booking Complete</label><locationX>0</locationX><locationY>300</locationY><allowBack>false</allowBack><allowFinish>true</allowFinish><allowPause>false</allowPause><fields><name>SuccessText</name><fieldText>&lt;p&gt;Appointment booked successfully.&lt;/p&gt;</fieldText><fieldType>DisplayText</fieldType></fields><showFooter>true</showFooter><showHeader>true</showHeader></screens>
+ <screens><name>Failure</name><label>Booking Failed</label><locationX>200</locationX><locationY>300</locationY><allowBack>false</allowBack><allowFinish>true</allowFinish><allowPause>false</allowPause><fields><name>ErrorText</name><fieldText>&lt;p&gt;Booking could not be completed. Check the selected records and slot availability.&lt;/p&gt;</fieldText><fieldType>DisplayText</fieldType></fields><showFooter>true</showFooter><showHeader>true</showHeader></screens>
+ <start><locationX>0</locationX><locationY>0</locationY><connector><targetReference>Booking</targetReference></connector></start>
+ <status>Draft</status>
+</Flow>

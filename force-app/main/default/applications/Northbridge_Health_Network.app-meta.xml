@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Patient Appointment and Referral Management</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Northbridge Health Network</label>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>Patient__c</tabs>
+    <tabs>Doctor__c</tabs>
+    <tabs>Department__c</tabs>
+    <tabs>Availability_Slots__c</tabs>
+    <tabs>Appointment__c</tabs>
+    <tabs>Referal__c</tabs>
+    <tabs>Doctor_Department__c</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <tabs>Northbridge_Appointment_Booking</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

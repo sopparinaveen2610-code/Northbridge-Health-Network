@@ -1,0 +1,18 @@
+<template>
+ <lightning-card title="Northbridge | Book Appointment" icon-name="standard:event">
+  <div class="slds-p-around_medium">
+   <lightning-record-edit-form object-api-name="Appointment__c" onsuccess={handleSuccess} onerror={handleError} onsubmit={handleSubmit}>
+    <lightning-messages></lightning-messages>
+    <lightning-input-field field-name="Patient__c" required></lightning-input-field>
+    <lightning-input-field field-name="Doctor__c" required></lightning-input-field>
+    <lightning-input-field field-name="Department__c" required></lightning-input-field>
+    <lightning-input-field field-name="Booking_Slot__c" required></lightning-input-field>
+    <lightning-input-field field-name="Appointment_Type__c"></lightning-input-field>
+    <lightning-input-field field-name="Reason_for_Visit__c" required></lightning-input-field>
+    <lightning-button type="submit" label="Book Appointment" variant="brand" disabled={busy}></lightning-button>
+   </lightning-record-edit-form>
+   <template lwc:if={busy}><lightning-spinner alternative-text="Booking" size="small"></lightning-spinner></template>
+   <p class="feedback" role="status">{message}</p>
+  </div>
+ </lightning-card>
+</template>

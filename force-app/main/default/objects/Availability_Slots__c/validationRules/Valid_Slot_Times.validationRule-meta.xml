@@ -1,0 +1,2 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>Valid_Slot_Times</fullName><active>true</active><errorConditionFormula>AND(NOT($Permission.NB_Bypass_Validation), OR(ISBLANK(Start_Time__c), ISBLANK(End_Time__c), End_Time__c &lt;= Start_Time__c))</errorConditionFormula><errorMessage>Enter valid start and end times.</errorMessage></ValidationRule>

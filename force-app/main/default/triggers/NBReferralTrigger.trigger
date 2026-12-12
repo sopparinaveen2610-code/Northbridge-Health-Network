@@ -1,0 +1,3 @@
+trigger NBReferralTrigger on Referal__c (before insert,before update){
+ for(Referal__c r:Trigger.new){if(r.Referral_date__c==null) r.Referral_date__c=Date.today(); if(r.Referral_Status__c==null) r.Referral_Status__c='New'; if(r.Priority__c==null) r.Priority__c='Routine'; if(r.Approval_Status__c==null || (r.Out_of_network__c && r.Approval_Status__c=='Not Required')) r.Approval_Status__c=r.Out_of_network__c?'Pending Approval':'Not Required';}
+}

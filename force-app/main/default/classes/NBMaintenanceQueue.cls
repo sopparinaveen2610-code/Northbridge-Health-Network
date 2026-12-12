@@ -1,0 +1,1 @@
+public without sharing class NBMaintenanceQueue implements Queueable { public void execute(QueueableContext qc){ NBMaintenanceTask task=new NBSlotMaintenance(); task.executeTask(); } }

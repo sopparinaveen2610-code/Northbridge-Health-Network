@@ -1,0 +1,2 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>Different_Specialist</fullName><active>true</active><errorConditionFormula>AND(NOT($Permission.NB_Bypass_Validation), NOT(ISBLANK(Specialist_doctor__c)), Specialist_doctor__c = Referring_doctor__c)</errorConditionFormula><errorMessage>Select a different specialist.</errorMessage></ValidationRule>

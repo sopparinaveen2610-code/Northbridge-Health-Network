@@ -1,0 +1,1 @@
+public abstract class NBMaintenanceBase implements NBMaintenanceTask { public abstract void executeTask(); }
